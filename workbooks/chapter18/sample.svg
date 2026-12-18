@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240">
+  <rect width="480" height="240" fill="#142238"/>
+  <rect x="16" y="16" width="448" height="208" rx="12" fill="none" stroke="#69dfeb" stroke-width="2"/>
+  <text x="240" y="115" fill="#f4f7fc" font-family="Arial, sans-serif" font-size="24" text-anchor="middle">JomCode Practice Image</text>
+  <text x="240" y="145" fill="#69dfeb" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">480 x 240 SVG</text>
+</svg>

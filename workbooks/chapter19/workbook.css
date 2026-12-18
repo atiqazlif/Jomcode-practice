@@ -1,0 +1,52 @@
+/* === Worked Example 1: Readable base styling === */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #09111f;
+  color: #f4f7fc;
+  line-height: 1.6;
+}
+main { width: min(100% - 2rem, 68rem); margin: auto; }
+a { color: #69dfeb; }
+
+/* === Worked Example 2: Cards and the box model === */
+.post {
+  padding: 1.25rem;
+  margin-block: 1rem;
+  border: 1px solid #34455e;
+  border-radius: .75rem;
+  background: #142238;
+}
+.post h2 { margin-top: 0; }
+img { max-width: 100%; height: auto; }
+
+/* === Worked Example 3: Flex navigation and Grid posts === */
+nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.posts {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.posts .post { margin: 0; }
+
+/* === Worked Example 4: Forms and responsive adjustments === */
+input, textarea, button { font: inherit; }
+input, textarea { display: block; width: 100%; padding: .65rem; }
+button { padding: .6rem 1rem; cursor: pointer; }
+:focus-visible { outline: 3px solid #69dfeb; outline-offset: 3px; }
+@media (max-width: 40rem) {
+  h1 { font-size: 1.8rem; }
+  .editor { padding: .75rem; }
+}
+
+/* === Exercise 1: A featured card === */
+.post.featured {
+  border-color: orange;
+}
+
+/* === Exercise 2: Disabled button === */
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

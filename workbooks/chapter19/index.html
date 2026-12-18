@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JomCode CSS workbook</title>
+  <link rel="stylesheet" href="workbook.css">
+</head>
+<body>
+  <main>
+    <h1>Postlight layout practice</h1>
+    <nav><a href="#posts">Posts</a><a href="#editor">Editor</a></nav>
+    <section class="posts" id="posts">
+      <article class="post featured"><h2>Hello</h2><p>A featured post.</p></article>
+      <article class="post"><h2>Launch</h2><p>A second post.</p></article>
+    </section>
+    <form class="editor" id="editor">
+      <label>Title<input required></label>
+      <label>Body<textarea required></textarea></label>
+      <button>Publish</button><button disabled>Saving...</button>
+    </form>
+  </main>
+</body>
+</html>
