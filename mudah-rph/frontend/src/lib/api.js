@@ -4,7 +4,7 @@ export async function api(path = '', options = {}, token = '') {
   if (options.body) headers['Content-Type'] = 'application/json';
   if (token) headers['Authorization'] = `Bearer ${token}`;
 
-  const response = await fetch(`/api${path}`, { ...options, headers });
+  const response = await fetch(`${import.meta.env.VITE_API_URL || '/api'}${path}`, { ...options, headers });
   if (!response.ok) {
     const payload = await response.json().catch(() => ({}));
     const detail = payload.detail;

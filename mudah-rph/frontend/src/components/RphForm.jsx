@@ -1,26 +1,16 @@
 import { useState } from 'react';
-import { FilePlus2, Save, X } from 'lucide-react';
-
-const SUBJEK_PILIHAN = [
-  'Bahasa Melayu',
-  'Bahasa Inggeris',
-  'Matematik',
-  'Sains',
-  'Sejarah',
-  'Pendidikan Islam',
-  'Pendidikan Moral',
-  'Reka Bentuk & Teknologi',
-  'Lain-lain',
-];
+import { CheckCircle2, Clock, FilePlus2, Save, Sparkles, X } from 'lucide-react';
+import { SAMPLE_RPH, SUBJECTS, TEXT, statusLabel } from '../lib/i18n';
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
 }
 
 const inputClass =
-  'w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-200';
+  'w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 text-base text-stone-900 transition focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-200 sm:text-sm';
 
-export default function RphForm({ initialData, onSubmit, onCancel, busy }) {
+export default function RphForm({ initialData, onSubmit, onCancel, busy, lang }) {
+  const t = TEXT[lang];
   const [tarikh, setTarikh] = useState(initialData ? initialData.tarikh : todayIso());
   const [masa, setMasa] = useState(initialData ? initialData.masa : '08:00 - 09:00');
   const [subjek, setSubjek] = useState(initialData ? initialData.subjek : 'Bahasa Melayu');
@@ -32,6 +22,20 @@ export default function RphForm({ initialData, onSubmit, onCancel, busy }) {
   const [status, setStatus] = useState(initialData ? initialData.status : 'Draf');
 
   const isEditing = Boolean(initialData);
+  const hasCustomSubject = subjek && !SUBJECTS.some((item) => item.value === subjek);
+
+  function handleFillSample() {
+    const sample = SAMPLE_RPH[lang];
+    setTarikh(todayIso());
+    setMasa(sample.masa);
+    setSubjek(sample.subjek);
+    setKelas(sample.kelas);
+    setTajuk(sample.tajuk);
+    setObjektif(sample.objektif);
+    setAktiviti(sample.aktiviti);
+    setRefleksi(sample.refleksi);
+    setStatus(sample.status);
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -56,160 +60,237 @@ export default function RphForm({ initialData, onSubmit, onCancel, busy }) {
   }
 
   return (
-    <section className="no-print rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-          <FilePlus2 className="h-5 w-5 text-indigo-600" />
-          {isEditing ? `Edit RPH #${initialData.id}` : 'Tulis RPH Baru'}
-        </h2>
-        {isEditing && (
-          <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 ring-1 ring-amber-200">
-            Mod Edit
-          </span>
-        )}
-      </div>
+    <section className="no-print overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-sm">
+      <div
+        className={`h-1.5 w-full ${
+          isEditing ? 'bg-amber-400' : 'bg-gradient-to-r from-emerald-700 via-teal-600 to-emerald-500'
+        }`}
+      />
+      <div className="p-5 sm:p-6">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="rph-form-heading" className="flex items-center gap-2 text-lg font-extrabold text-stone-900">
+            <FilePlus2 className={`h-5 w-5 ${isEditing ? 'text-amber-600' : 'text-emerald-700'}`} />
+            {isEditing ? `${t.editTitle} #${initialData.id}` : t.createTitle}
+          </h2>
 
-      <form onSubmit={handleSubmit} className="space-y-3.5">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-600">Tarikh</label>
-            <input
-              type="date"
-              required
-              value={tarikh}
-              onChange={(e) => setTarikh(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-600">Masa</label>
-            <input
-              value={masa}
-              onChange={(e) => setMasa(e.target.value)}
-              placeholder="08:00 - 09:00"
-              className={inputClass}
-            />
-          </div>
+          {isEditing ? (
+            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">
+              {t.editBadge}
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={handleFillSample}
+              disabled={busy}
+              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 disabled:opacity-50"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              {t.fillSample}
+            </button>
+          )}
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="sm:col-span-2">
-            <label className="mb-1 block text-xs font-semibold text-slate-600">Subjek</label>
+        <form onSubmit={handleSubmit} aria-labelledby="rph-form-heading" className="space-y-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="rph-tarikh" className="mb-1 block text-xs font-semibold text-stone-700">
+                {t.dateLabel} *
+              </label>
+              <input
+                id="rph-tarikh"
+                name="tarikh"
+                type="date"
+                required
+                value={tarikh}
+                onChange={(e) => setTarikh(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="rph-masa" className="mb-1 block text-xs font-semibold text-stone-700">
+                {t.timeLabel}
+              </label>
+              <input
+                id="rph-masa"
+                name="masa"
+                type="text"
+                value={masa}
+                onChange={(e) => setMasa(e.target.value)}
+                placeholder={t.timePlaceholder}
+                className={inputClass}
+              />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="rph-subjek" className="mb-1 block text-xs font-semibold text-stone-700">
+              {t.subjectLabel} *
+            </label>
             <select
+              id="rph-subjek"
+              name="subjek"
               value={subjek}
               onChange={(e) => setSubjek(e.target.value)}
               className={inputClass}
             >
-              {SUBJEK_PILIHAN.map((item) => (
-                <option key={item} value={item}>
-                  {item}
+              {hasCustomSubject && <option value={subjek}>{subjek}</option>}
+              {SUBJECTS.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item[lang]}
                 </option>
               ))}
             </select>
           </div>
-          <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-600">Status</label>
-            <select
-              value={status}
-              onChange={(e) => setStatus(e.target.value)}
-              className={inputClass}
-            >
-              <option value="Draf">Draf</option>
-              <option value="Selesai">Selesai</option>
-            </select>
-          </div>
-        </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-600">Kelas</label>
-            <input
-              required
-              maxLength={60}
-              value={kelas}
-              onChange={(e) => setKelas(e.target.value)}
-              placeholder="4 Bestari"
-              className={inputClass}
-            />
+          <fieldset>
+            <legend className="mb-1.5 block text-xs font-semibold text-stone-700">
+              {t.statusLegend}
+            </legend>
+            <div className="grid grid-cols-2 gap-2.5">
+              <label
+                className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  status === 'Draf'
+                    ? 'border-amber-400 bg-amber-50 text-amber-900 ring-2 ring-amber-200/70'
+                    : 'border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="status"
+                  value="Draf"
+                  checked={status === 'Draf'}
+                  onChange={(e) => setStatus(e.target.value)}
+                  className="sr-only"
+                />
+                <Clock className="h-3.5 w-3.5 text-amber-600" />
+                {statusLabel('Draf', lang)}
+              </label>
+
+              <label
+                className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  status === 'Selesai'
+                    ? 'border-emerald-500 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-200/70'
+                    : 'border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="status"
+                  value="Selesai"
+                  checked={status === 'Selesai'}
+                  onChange={(e) => setStatus(e.target.value)}
+                  className="sr-only"
+                />
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                {statusLabel('Selesai', lang)}
+              </label>
+            </div>
+          </fieldset>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label htmlFor="rph-kelas" className="mb-1 block text-xs font-semibold text-stone-700">
+                {t.classLabel} *
+              </label>
+              <input
+                id="rph-kelas"
+                name="kelas"
+                required
+                maxLength={60}
+                value={kelas}
+                onChange={(e) => setKelas(e.target.value)}
+                placeholder={t.classPlaceholder}
+                className={inputClass}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="rph-tajuk" className="mb-1 block text-xs font-semibold text-stone-700">
+                {t.topicLabel} *
+              </label>
+              <input
+                id="rph-tajuk"
+                name="tajuk"
+                required
+                maxLength={160}
+                value={tajuk}
+                onChange={(e) => setTajuk(e.target.value)}
+                placeholder={t.topicPlaceholder}
+                className={inputClass}
+              />
+            </div>
           </div>
-          <div className="sm:col-span-2">
-            <label className="mb-1 block text-xs font-semibold text-slate-600">
-              Tajuk / Topik
+
+          <div>
+            <label htmlFor="rph-objektif" className="mb-1 block text-xs font-semibold text-stone-700">
+              {t.objectiveLabel} *
             </label>
-            <input
+            <textarea
+              id="rph-objektif"
+              name="objektif"
               required
-              maxLength={160}
-              value={tajuk}
-              onChange={(e) => setTajuk(e.target.value)}
-              placeholder="Kata Nama Am & Khas"
+              rows={3}
+              value={objektif}
+              onChange={(e) => setObjektif(e.target.value)}
+              placeholder={t.objectivePlaceholder}
               className={inputClass}
             />
           </div>
-        </div>
 
-        <div>
-          <label className="mb-1 block text-xs font-semibold text-slate-600">
-            Objektif Pembelajaran
-          </label>
-          <textarea
-            required
-            rows={2}
-            value={objektif}
-            onChange={(e) => setObjektif(e.target.value)}
-            placeholder="Pada akhir PdP, murid dapat..."
-            className={inputClass}
-          />
-        </div>
+          <div>
+            <label htmlFor="rph-aktiviti" className="mb-1 block text-xs font-semibold text-stone-700">
+              {t.activityLabel} *
+            </label>
+            <textarea
+              id="rph-aktiviti"
+              name="aktiviti"
+              required
+              rows={4}
+              value={aktiviti}
+              onChange={(e) => setAktiviti(e.target.value)}
+              placeholder={t.activityPlaceholder}
+              className={inputClass}
+            />
+          </div>
 
-        <div>
-          <label className="mb-1 block text-xs font-semibold text-slate-600">Aktiviti PdP</label>
-          <textarea
-            required
-            rows={3}
-            value={aktiviti}
-            onChange={(e) => setAktiviti(e.target.value)}
-            placeholder={'1. Set induksi...\n2. Aktiviti kumpulan...\n3. Penutup...'}
-            className={inputClass}
-          />
-        </div>
+          <div>
+            <label htmlFor="rph-refleksi" className="mb-1 block text-xs font-semibold text-stone-700">
+              {t.reflectionLabel}{' '}
+              <span className="font-normal text-stone-400">({t.reflectionOptional})</span>
+            </label>
+            <textarea
+              id="rph-refleksi"
+              name="refleksi"
+              rows={2}
+              value={refleksi}
+              onChange={(e) => setRefleksi(e.target.value)}
+              placeholder={t.reflectionPlaceholder}
+              className={inputClass}
+            />
+          </div>
 
-        <div>
-          <label className="mb-1 block text-xs font-semibold text-slate-600">
-            Refleksi (Pilihan)
-          </label>
-          <textarea
-            rows={2}
-            value={refleksi}
-            onChange={(e) => setRefleksi(e.target.value)}
-            placeholder="25/30 murid mencapai objektif..."
-            className={inputClass}
-          />
-        </div>
-
-        <div className="flex flex-wrap gap-2 pt-1">
-          <button
-            type="submit"
-            disabled={
-              busy || !kelas.trim() || !tajuk.trim() || !objektif.trim() || !aktiviti.trim()
-            }
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Save className="h-4 w-4" />
-            {isEditing ? 'Simpan Perubahan' : 'Simpan RPH'}
-          </button>
-          {isEditing && (
+          <div className="flex flex-wrap gap-2.5 pt-1">
             <button
-              type="button"
-              onClick={onCancel}
+              type="submit"
               disabled={busy}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <X className="h-4 w-4" />
-              Batal
+              <Save className="h-4 w-4" />
+              {isEditing ? t.saveEditBtn : t.saveNewBtn}
             </button>
-          )}
-        </div>
-      </form>
+            {isEditing && (
+              <button
+                type="button"
+                onClick={onCancel}
+                disabled={busy}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:bg-stone-50"
+              >
+                <X className="h-4 w-4" />
+                {t.cancelBtn}
+              </button>
+            )}
+          </div>
+        </form>
+      </div>
     </section>
   );
 }

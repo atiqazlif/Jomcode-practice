@@ -1,6 +1,6 @@
 # JomCode Bootcamp Practice
 
-Repositori ini disusun mengikut turutan pembelajaran **JomCode Bootcamp**, diikuti dengan projek akhir **Mudah RPH** di bahagian paling bawah.
+Repositori ini disusun mengikut turutan pembelajaran **JomCode Bootcamp**, diikuti dengan dokumentasi dan projek akhir **Mudah RPH** di bahagian paling bawah.
 
 ## Struktur Repositori
 
@@ -26,6 +26,8 @@ chapters/
 ├── chapter-20/
 ├── course_backend/
 └── lesson-frontend/
+docs/
+└── penerangan-mudah-rph.md
 mudah-rph/
 ├── backend/
 ├── frontend/
@@ -46,12 +48,17 @@ mudah-rph/
 | [`course_backend`](./chapters/course_backend) | Contoh backend FastAPI + Supabase (`main.py`, `auth.py`, `posts.py`, `storage.py`) |
 | [`lesson-frontend`](./chapters/lesson-frontend) | Contoh frontend React + Vite |
 
-## 2. Projek Akhir: Mudah RPH (`mudah-rph/`)
+## 2. Dokumentasi (`docs/`)
 
-Aplikasi web **CRUD** penuh untuk memudahkan guru menulis, mengurus, dan mencetak **Rancangan Pengajaran Harian (RPH)**.
+* [`docs/penerangan-mudah-rph.md`](./docs/penerangan-mudah-rph.md) — Panduan kefahaman CRUD, skrip pembentangan, peta fail, dan senarai semak deployment Chapter 26 (Render + Cloudflare Pages + Supabase).
 
-* **Frontend:** React + Vite + Tailwind CSS (`mudah-rph/frontend/`)
-* **Backend:** Python FastAPI (`mudah-rph/backend/`)
-* **Database & Auth:** Supabase PostgreSQL dengan Row Level Security (`mudah-rph/supabase/schema.sql`)
+## 3. Projek Akhir: Mudah RPH (`mudah-rph/`)
 
-> **Nota Keselamatan:** Fail rahsia (`.env`), `node_modules/`, `.venv/`, `dist/`, dan nota `pdf/` diabaikan melalui `.gitignore` dan tidak dimuat naik ke GitHub.
+Aplikasi web full-stack **CRUD dwibahasa (`BM` / `EN`)** untuk membantu guru menulis, menyusun, menyalin, dan mencetak **Rancangan Pengajaran Harian (RPH)**.
+
+* **Frontend:** React + Vite + Tailwind CSS v4 + Lucide Icons (`mudah-rph/frontend/`) — menyokong penukar bahasa `BM | EN`, templat isi contoh pantas, kad statistik interaktif, carian & tapisan status, dialog pengesahan padam natif, serta helaian cetak PDF rasmi.
+* **Backend:** Python FastAPI (`mudah-rph/backend/`) — pengesahan Bearer Token, validasi pelayan, dan endpoint CRUD (`/health`, `/signup`, `/login`, `GET/POST/PUT/DELETE /rph`).
+* **Database & Auth:** Supabase PostgreSQL dengan **Row Level Security (RLS)** (`mudah-rph/supabase/schema.sql`).
+* **Deployment (Chapter 26):** Backend di **Render** (`mudah-rph/backend`) dan Frontend di **Cloudflare Pages** (`mudah-rph/frontend`, dengan `VITE_API_URL`).
+
+> **Nota Keselamatan:** Fail rahsia (`.env`), `node_modules/`, `.venv/`, `dist/`, `.vscode/`, dan nota `pdf/` diabaikan melalui `.gitignore` dan tidak dimuat naik ke GitHub.
