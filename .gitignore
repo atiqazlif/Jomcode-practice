@@ -1,10 +1,26 @@
+# Environment & Secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies & Virtual Environments
 .venv/
+venv/
 node_modules/
+
+# Build Outputs & Caches
 __pycache__/
+*.pyc
 dist/
+*.sqlite
+*.db
+
+# Editor, OS & Private Course Slides
 .DS_Store
-pdf/
 .vscode/
+.idea/
+pdf/

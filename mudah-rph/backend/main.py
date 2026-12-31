@@ -7,7 +7,11 @@ from auth import current_teacher, login, signup
 from config import ORIGINS
 import rph
 
-app = FastAPI(title="Mudah RPH API")
+app = FastAPI(
+    title="Mudah RPH API",
+    version="1.0.0",
+    description="REST API Pengurusan Rancangan Pengajaran Harian (RPH) Guru dengan Supabase Auth dan Row Level Security.",
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ORIGINS,

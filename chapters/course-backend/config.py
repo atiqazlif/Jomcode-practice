@@ -1,4 +1,4 @@
-# Course backend configuration. Run from workbooks/course_backend after creating .env.
+# Course backend configuration. Run from chapters/course-backend after creating .env.
 # Windows: py -m uvicorn main:app --reload. macOS: python3 -m uvicorn main:app --reload.
 import os
 from dotenv import load_dotenv
